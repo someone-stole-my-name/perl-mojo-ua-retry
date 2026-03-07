@@ -110,7 +110,7 @@ around start => sub {
   }
 
   if ( !$cb ) {
-    $self->$orig($tx);
+    $tx = $self->$orig($tx);
     if ( $self->retry_policy->($tx) )     { return $tx; }
     if ( $tx->retries >= $self->retries ) { return $tx; }
     sleep $self->_retry_wait_time($tx);
