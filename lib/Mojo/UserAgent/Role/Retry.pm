@@ -69,10 +69,8 @@ codes.
 
   my $ua = Mojo::UserAgent->with_roles('+Retry')->new(retry_policy => sub {
     # Retry on 418 HTTP response codes
-    return sub {
-      if (shift->res->code == 418) { return 0; }
-      return 1;
-    }
+    if (shift->res->code == 418) { return 0; }
+    return 1;
   });
 
 =cut
