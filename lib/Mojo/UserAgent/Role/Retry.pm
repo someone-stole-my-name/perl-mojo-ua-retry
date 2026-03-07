@@ -83,11 +83,15 @@ has retry_wait_max => 20;
 has retry_policy   => sub {
   return sub {
     my $tx = shift;
-    if ( $tx->error
-      || ( $tx->res->code && ( $tx->res->code == 429 || $tx->res->code == 503 ) ) )
-    {
-      return 0;
-    }
+
+    my $err = $tx->error;
+    if (!$err) { return 1; }
+
+    my $code = $err->{code};
+    if (!$code) { return 0; }
+
+    if ($code == 429 || $code == 503) { return 0; }
+
     return 1;
   };
 };
